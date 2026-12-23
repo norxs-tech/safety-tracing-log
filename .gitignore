@@ -1,0 +1,21 @@
+build/
+*.o
+*.a
+*.su
+*.ci
+*.gcda
+*.gcno
+*.profraw
+*.profdata
+__pycache__/
+*.pyc
+.ruff_cache/
+.mypy_cache/
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Keys never belong into the repository. The keys of the example are written into build/.
+*.key
+*.pem

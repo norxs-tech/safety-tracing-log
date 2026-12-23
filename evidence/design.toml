@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+# (c) 2026 norxs Technology LLC
+#
+# Parts of the library and what they contribute.
+
+[[design]]
+id = "STL-D-hash"
+title = "SHA-256 and HMAC-SHA-256"
+parents = ["STL-R16", "STL-R01", "STL-R02"]
+files = ["src/stl_sha256.c", "include/stl/stl_sha256.h"]
+
+[[design]]
+id = "STL-D-bytes"
+title = "Byte order, copying, comparison without early exit, wiping"
+parents = ["STL-R01", "STL-R02", "STL-R08", "STL-R19"]
+files = ["src/stl_bytes.c", "src/stl_bytes.h"]
+
+[[design]]
+id = "STL-D-format"
+title = "Layout of record, anchor and statement; derivation of the keys"
+parents = ["STL-R01", "STL-R02", "STL-R03", "STL-R14", "STL-R19"]
+files = ["src/stl_format.c", "src/stl_format.h", "docs/format.md"]
+
+[[design]]
+id = "STL-D-log"
+title = "Ring in flash, anchor, recovery, retention and release"
+parents = [
+    "STL-R01", "STL-R03", "STL-R04", "STL-R05", "STL-R06", "STL-R10", "STL-R13", "STL-R14",
+    "STL-R15", "STL-R17", "STL-R18",
+]
+files = [
+    "src/stl_log.c", "src/stl_log_internal.h", "include/stl/stl_log.h", "include/stl/stl_port.h",
+    "include/stl/stl_types.h",
+]
+
+[[design]]
+id = "STL-D-guard"
+title = "Approval, limits, order of record and change, comparison at start"
+parents = [
+    "STL-R07", "STL-R08", "STL-R09", "STL-R10", "STL-R11", "STL-R12", "STL-R13", "STL-R15",
+    "STL-R17", "STL-R18",
+]
+files = ["src/stl_guard.c", "include/stl/stl_guard.h"]

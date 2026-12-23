@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+# (c) 2026 norxs Technology LLC
+#
+# Goals and requirements. docs/threat-analysis.md says which attack or failure each one answers.
+
+[[goal]]
+id = "STL-G01"
+title = "Somebody who inspects the machine sees every recorded intervention, or sees that the log was damaged"
+
+[[goal]]
+id = "STL-G02"
+title = "The machine runs only with safety parameters and safety software that a person has approved"
+
+[[goal]]
+id = "STL-G03"
+title = "The records are still there when they are needed, five years later as well"
+
+# --- Records ---------------------------------------------------------------------------
+
+[[requirement]]
+id = "STL-R01"
+title = "An altered, exchanged, missing or added record is found"
+parents = ["STL-G01"]
+
+[[requirement]]
+id = "STL-R02"
+title = "The key found on a device does not seal any record that already exists"
+text = "Whoever takes over a device can write new records from then on, but cannot rewrite the past."
+parents = ["STL-G01"]
+
+[[requirement]]
+id = "STL-R03"
+title = "A shortened log, an older copy, a log of another device and a changed anchor are found"
+parents = ["STL-G01"]
+
+[[requirement]]
+id = "STL-R04"
+title = "After a power failure at any step, the log is intact and says which slots were lost"
+parents = ["STL-G01", "STL-G03"]
+
+[[requirement]]
+id = "STL-R05"
+title = "An existing log cannot be replaced by an empty one"
+parents = ["STL-G01"]
+
+[[requirement]]
+id = "STL-R06"
+title = "A record is kept for the retention time and is never overwritten before"
+text = "The default is five years, counted as 1827 days. Without a trusted time nothing is released."
+parents = ["STL-G03"]
+
+# --- Changes ---------------------------------------------------------------------------
+
+[[requirement]]
+id = "STL-R07"
+title = "A change is recorded before it is applied; afterwards the object has the old or the new value"
+parents = ["STL-G01", "STL-G02"]
+
+[[requirement]]
+id = "STL-R08"
+title = "An approval works once, for one device, person, object, present value and new value"
+parents = ["STL-G02"]
+
+[[requirement]]
+id = "STL-R09"
+title = "A value outside its limits and a change in an unsafe state are refused"
+parents = ["STL-G02"]
+
+[[requirement]]
+id = "STL-R10"
+title = "Refused requests are recorded, and no number of them blocks an approved change"
+parents = ["STL-G01", "STL-G03"]
+
+[[requirement]]
+id = "STL-R11"
+title = "A machine with an object that differs from its approved value is not released"
+text = "The comparison runs at every start. Each object that differs is named in the log."
+parents = ["STL-G02"]
+
+[[requirement]]
+id = "STL-R12"
+title = "A damaged log is restarted only with an approval, and the damaged part is kept"
+parents = ["STL-G01", "STL-G02"]
+
+[[requirement]]
+id = "STL-R13"
+title = "Approved values survive the release of the records that hold them"
+parents = ["STL-G02"]
+
+[[requirement]]
+id = "STL-R14"
+title = "The device can prove to a reader where its log ends at this moment"
+parents = ["STL-G01"]
+
+# --- Implementation --------------------------------------------------------------------
+
+[[requirement]]
+id = "STL-R15"
+title = "An error of a port function at any call is reported and never releases an altered machine"
+parents = ["STL-G01", "STL-G02"]
+
+[[requirement]]
+id = "STL-R16"
+title = "SHA-256 and HMAC-SHA-256 agree with FIPS 180-4 and RFC 2104"
+parents = ["STL-G01"]
+
+[[requirement]]
+id = "STL-R17"
+title = "Invalid arguments, layouts and call sequences are refused without an effect"
+parents = ["STL-G01", "STL-G02"]
+
+[[requirement]]
+id = "STL-R18"
+title = "No heap, no recursion, and no stack frame above 512 bytes on the Cortex-M7"
+parents = ["STL-G02"]
+
+[[requirement]]
+id = "STL-R19"
+title = "The format is documented so that a second, independent program can verify a log"
+parents = ["STL-G01", "STL-G03"]

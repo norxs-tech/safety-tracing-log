@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# (c) 2026 norxs Technology LLC
+
+line-length = 130
+target-version = "py311"
+
+[lint]
+select = ["A", "ARG", "B", "C4", "E", "F", "I", "N", "PTH", "RET", "RUF", "SIM", "UP", "W"]
+ignore = ["RUF001", "RUF002", "RUF003"]  # typographic characters in the text of the report
+
+[lint.per-file-ignores]
+"tools/make_report.py" = ["E501"]  # rows of tables

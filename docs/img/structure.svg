@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="976" height="436" viewBox="0 0 976 436" role="img" aria-labelledby="t d">
+<title id="t">Structure of safety-tracing-log</title>
+<desc id="d">A service tool sends a new value with an approval to the guard. The guard checks it, lets the log record it first and applies it afterwards. The log writes to flash and keeps its end and the next key in the secure storage. The manufacturer verifies an exported log with the device key.</desc>
+<style>
+.bg{fill:#fff;stroke:#dde2e9}
+.m-t{font:500 14.5px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.m-s{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.02em;fill:#4a5568}
+.m-l{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.04em;fill:#4a5568}.m-l--signal,.m-l--dash{fill:#0869c9}.m-l--safe{fill:#c8261c}
+.m-c{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.06em;fill:#4a5568}
+.m-b{fill:#fff;stroke:#c3cbd6;stroke-width:1.3}.m-ours{stroke:#0869c9;stroke-width:1.6}.m-ink{stroke:#10151f}.m-soft{fill:#f6f7f9}.m-red{stroke:#c8261c}
+.m-frame{fill:#f6f7f9;stroke:#c3cbd6;stroke-width:1.2;stroke-dasharray:6 5}.m-bus{fill:#10151f}.m-rule{fill:none;stroke:#dde2e9}
+.m-k{fill:none;stroke:#4a5568;stroke-width:1.5}.m-k--signal{stroke:#0869c9}.m-k--net{stroke:#8f9aab}
+.m-k--dash{stroke:#0869c9;stroke-dasharray:2 5;stroke-linecap:round;stroke-width:2}.m-k--safe{stroke:#c8261c}
+.m-mq{fill:#0869c9}.m-mn{fill:#8f9aab}.m-mr{fill:#c8261c}.m-mp{fill:#10151f}
+.h{font:600 15px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.p{font:400 13px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#4a5568}.v{font:500 12px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}
+</style>
+<rect class="bg" x=".5" y=".5" width="975" height="435" rx="6"/>
+<g transform="translate(28 28)">
+<defs>
+<marker id="s" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-mq" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="n" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-mn" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+<marker id="r" viewBox="0 0 8 8" refX="7.6" refY="4" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path class="m-mr" d="M0 0.4 L8 4 L0 7.6 Z"/></marker>
+</defs>
+<rect class="m-frame" x="256" y="0" width="310" height="380"/>
+<text class="m-c" x="270" y="22">safety-tracing-log</text>
+<rect class="m-frame" x="650" y="0" width="270" height="380"/>
+<text class="m-c" x="664" y="22">supplied by the integrator</text>
+<rect class="m-b " x="0" y="48" width="176" height="76" rx="4"/>
+<text class="m-t" x="16" y="74">Service tool</text>
+<text class="m-s" x="16" y="92">new value and proof</text>
+<text class="m-s" x="16" y="109">of an approval</text>
+<rect class="m-b " x="0" y="206" width="176" height="76" rx="4"/>
+<text class="m-t" x="16" y="232">stl_verify.py</text>
+<text class="m-s" x="16" y="250">at the manufacturer,</text>
+<text class="m-s" x="16" y="267">with the device key</text>
+<rect class="m-b m-ours" x="280" y="48" width="262" height="76" rx="4"/>
+<text class="m-t" x="296" y="74">Guard</text>
+<text class="m-s" x="296" y="92">approval, limits, safe state,</text>
+<text class="m-s" x="296" y="109">comparison at every start</text>
+<rect class="m-b m-ours" x="280" y="206" width="262" height="76" rx="4"/>
+<text class="m-t" x="296" y="232">Log</text>
+<text class="m-s" x="296" y="250">ring of records, digest chain,</text>
+<text class="m-s" x="296" y="267">a new key for each record</text>
+<rect class="m-b m-soft" x="280" y="312" width="262" height="50" rx="4"/>
+<text class="m-t" x="296" y="342">Format, SHA-256, HMAC</text>
+<rect class="m-b " x="674" y="40" width="222" height="46" rx="4"/>
+<text class="m-t" x="690" y="68">Check of the approval</text>
+<rect class="m-b " x="674" y="98" width="222" height="46" rx="4"/>
+<text class="m-t" x="690" y="126">Parameters and images</text>
+<rect class="m-b " x="674" y="184" width="222" height="54" rx="4"/>
+<text class="m-t" x="690" y="207.5">Flash</text>
+<text class="m-s" x="690" y="225.5">records of 160 bytes</text>
+<rect class="m-b " x="674" y="250" width="222" height="54" rx="4"/>
+<text class="m-t" x="690" y="273.5">Secure storage</text>
+<text class="m-s" x="690" y="291.5">anchor: end of the log, next key</text>
+<rect class="m-b " x="674" y="316" width="222" height="46" rx="4"/>
+<text class="m-t" x="690" y="344">Clock</text>
+<path class="m-k m-k--signal" d="M176 86 H280" marker-end="url(#s)"/>
+<text class="m-l " x="228" y="78" text-anchor="middle">request</text>
+<path class="m-k m-k--signal" d="M542 72 H608 V63 H674" marker-end="url(#s)"/>
+<path class="m-k m-k--signal" d="M542 104 H608 V121 H674" marker-end="url(#s)"/>
+<text class="m-l " x="584" y="146" text-anchor="start">2 apply</text>
+<path class="m-k m-k--signal" d="M411 124 V206" marker-end="url(#s)"/>
+<text class="m-l " x="421" y="170" text-anchor="start">1 record</text>
+<path class="m-k m-k--signal" d="M542 226 H608 V211 H674" marker-end="url(#s)"/>
+<path class="m-k m-k--signal" d="M542 244 H608 V277 H674" marker-end="url(#s)"/>
+<path class="m-k m-k--net" d="M542 264 H594 V339 H674" marker-end="url(#n)"/>
+<path class="m-k m-k--net" d="M411 282 V312" marker-end="url(#n)"/>
+<path class="m-k m-k--net" d="M280 244 H176" marker-end="url(#n)"/>
+<text class="m-l " x="228" y="236" text-anchor="middle">export</text>
+
+</g>
+</svg>

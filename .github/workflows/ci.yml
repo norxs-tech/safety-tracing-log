@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: Apache-2.0
+# (c) 2026 norxs Technology LLC
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests with ASan and UBSan (${{ matrix.compiler }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [ gcc-13, clang-18 ]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build ${{ matrix.compiler }} gcc-arm-none-eabi
+
+      - name: Build
+        env:
+          CC: ${{ matrix.compiler }}
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=RelWithDebInfo -DSTL_SANITIZE=ON
+          cmake --build build
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure --timeout 900 -j 4
+
+  other-machines:
+    name: Tests on ${{ matrix.name }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 32-bit Arm, emulated
+            package: gcc-arm-linux-gnueabihf libc6-dev-armhf-cross
+            compiler: arm-linux-gnueabihf-gcc -mthumb -march=armv7-a+fp -Os
+            run: qemu-arm
+          - name: s390x, big-endian, emulated
+            package: gcc-s390x-linux-gnu libc6-dev-s390x-cross
+            compiler: s390x-linux-gnu-gcc -O2
+            run: qemu-s390x
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends qemu-user ${{ matrix.package }}
+
+      - name: Build and test
+        run: |
+          ${{ matrix.compiler }} -std=c11 -static -Iinclude -Isrc src/*.c \
+            tests/main.c tests/sim.c tests/test_*.c -o stl_tests
+          ${{ matrix.run }} ./stl_tests
+
+  checks:
+    name: Coverage, MISRA, Cortex-M7, layout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            clang-18 llvm-18 libclang-rt-18-dev clang-tools-18 clang-format-18 cppcheck gcc-arm-none-eabi
+
+      - name: Lines, branches and MC/DC at 100 %
+        run: python3 tools/check_coverage.py
+
+      - name: MISRA checks
+        run: python3 tools/check_misra.py
+
+      - name: Size, stack and symbols for the Cortex-M7
+        run: python3 tools/check_target.py
+
+      - name: Layout
+        run: clang-format-18 --dry-run --Werror src/*.[ch] include/stl/*.h tests/*.[ch] examples/*.c
+
+      - name: Bill of materials
+        run: python3 tools/generate_sbom.py --check
+
+  evidence:
+    name: Accepted evidence is up to date
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -q git+https://github.com/norxs-tech/evidence-graph@v0.1.0
+
+      - name: Check
+        run: |
+          .venv/bin/evidence-graph check
+          .venv/bin/evidence-graph report --output traceability.md
+          diff docs/traceability.md traceability.md
+
+  mutation:
+    name: Planted errors
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    if: github.event_name == 'push'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Every planted error is found or explained
+        run: python3 tools/mutate.py --output mutants.json
+
+      - name: Upload the result
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: mutants
+          path: mutants.json
+          retention-days: 30

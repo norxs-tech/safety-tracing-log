@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# (c) 2026 norxs Technology LLC
+#
+# Finds pointers that are compared with NULL implicitly (MISRA C:2025, rule 11.11).
+set output diag
+let pointer ignoringParenImpCasts(expr(hasType(pointerType())))
+match ifStmt(hasCondition(pointer))
+match whileStmt(hasCondition(pointer))
+match doStmt(hasCondition(pointer))
+match forStmt(hasCondition(pointer))
+match conditionalOperator(hasCondition(pointer))
+match unaryOperator(hasOperatorName("!"), hasUnaryOperand(pointer))
+match binaryOperator(hasAnyOperatorName("&&", "||"), hasEitherOperand(pointer))
+match castExpr(hasCastKind("CK_PointerToBoolean"))

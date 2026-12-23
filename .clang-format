@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+BasedOnStyle: Microsoft
+ColumnLimit: 100
+IndentWidth: 4
+PointerAlignment: Right
+AllowShortFunctionsOnASingleLine: None
+AlignConsecutiveMacros: AcrossEmptyLines
+SortIncludes: Never
+BinPackParameters: true
+BreakBeforeBinaryOperators: None
+IndentCaseLabels: true
+ReflowComments: false
