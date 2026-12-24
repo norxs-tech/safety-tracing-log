@@ -14,6 +14,7 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 | **Target** | Any 32-bit controller; built and checked for the Cortex-M7 |
 | **Designed for** | Regulation (EU) 2023/1230, Annex III, 1.1.9 and 1.2.1 |
 | **Evidence** | [Test report](docs/test-report.md) · [Traceability](docs/traceability.md) · [MISRA](docs/misra.md) |
+| **Compliance** | [ISO/IEC 5230 and ISO/IEC 18974](docs/openchain.md) |
 | **Bill of materials** | [SPDX 2.3](sbom/safety-tracing-log-0.1.0.spdx.json) |
 | **License** | [Apache-2.0](LICENSE) |
 
@@ -162,6 +163,7 @@ To use the library, add `src/*.c` and `include/` to your project, or `add_subdir
 | [Traceability](docs/traceability.md) | Goal, requirement, design, test |
 | [Test report](docs/test-report.md) | Results of the last complete run |
 | [Planted errors](docs/mutants.md) | Changes that no test can notice, with the reason |
+| [OpenChain](docs/openchain.md) | License compliance and security assurance |
 
 The traceability is kept with [evidence-graph](https://github.com/norxs-tech/evidence-graph): a
 changed file makes the evidence that depends on it invalid until the tests have run again.
