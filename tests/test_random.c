@@ -22,6 +22,7 @@ static uint32_t dice;
 
 /* Values that were approved. "pending" is the value of a change whose result is open. */
 static uint8_t approved[SIM_OBJECTS][STL_VALUE_SIZE];
+static uint8_t former[SIM_OBJECTS][STL_VALUE_SIZE]; /* before the newest approved value */
 static uint8_t pending[STL_VALUE_SIZE];
 static uint32_t pending_object;
 static bool has_pending;
@@ -34,6 +35,7 @@ static struct
     unsigned long power_failures;
     unsigned long port_errors;
     unsigned long mismatches;
+    unsigned long set_back;
     unsigned long damages;
 } counted;
 
@@ -63,6 +65,13 @@ static void draw_value(uint32_t index, uint8_t value[STL_VALUE_SIZE])
     }
 }
 
+/* Notes that an object has a new approved value. */
+static void approve(uint32_t index, const uint8_t value[STL_VALUE_SIZE])
+{
+    memcpy(former[index], approved[index], STL_VALUE_SIZE);
+    memcpy(approved[index], value, STL_VALUE_SIZE);
+}
+
 static void change(void)
 {
     pending_object = draw(SIM_OBJECTS);
@@ -70,7 +79,7 @@ static void change(void)
     has_pending = true;
     if (rig_change(&rig, sim_objects[pending_object].id, pending) == STL_OK)
     {
-        memcpy(approved[pending_object], pending, STL_VALUE_SIZE);
+        approve(pending_object, pending);
         has_pending = false;
         counted.changes++;
     }
@@ -139,7 +148,7 @@ static void resolve_pending(void)
     {
         if (memcmp(rig.sim.objects[pending_object], pending, STL_VALUE_SIZE) == 0)
         {
-            memcpy(approved[pending_object], pending, STL_VALUE_SIZE);
+            approve(pending_object, pending);
         }
         has_pending = false;
     }
@@ -222,22 +231,21 @@ static void make_room(void)
 static void alter_object(void)
 {
     const uint32_t index = draw(SIM_OBJECTS);
-    stl_status_t status;
 
     make_room();
-    rig.sim.objects[index][draw(STL_VALUE_SIZE)] ^= (uint8_t)(1U << draw(8U));
-    status = rig_restart(&rig);
-    if (status == STL_OK)
+    if ((draw(2U) == 0U) && (memcmp(former[index], approved[index], STL_VALUE_SIZE) != 0))
     {
-        /* The altered value was by chance the one before the newest change. */
-        CHECK(memcmp(rig.sim.objects[index], approved[index], STL_VALUE_SIZE) == 0);
+        /* The most likely intervention: somebody wants the old value back. */
+        memcpy(rig.sim.objects[index], former[index], STL_VALUE_SIZE);
+        counted.set_back++;
     }
     else
     {
-        CHECK(status == STL_E_MISMATCH);
-        CHECK(rig_change(&rig, sim_objects[index].id, approved[index]) == STL_OK);
-        CHECK(stl_guard_start(&rig.guard) == STL_OK);
+        rig.sim.objects[index][draw(STL_VALUE_SIZE)] ^= (uint8_t)(1U << draw(8U));
     }
+    CHECK(rig_restart(&rig) == STL_E_MISMATCH);
+    CHECK(rig_change(&rig, sim_objects[index].id, approved[index]) == STL_OK);
+    CHECK(stl_guard_start(&rig.guard) == STL_OK);
     counted.mismatches++;
 }
 
@@ -287,6 +295,7 @@ void suite_random(uint32_t seed, uint32_t rounds)
     for (i = 0U; i < SIM_OBJECTS; i++)
     {
         memcpy(approved[i], rig.sim.objects[i], STL_VALUE_SIZE);
+        memcpy(former[i], approved[i], STL_VALUE_SIZE);
     }
 
     for (round = 0U; round < rounds; round++)
@@ -331,6 +340,7 @@ void suite_random(uint32_t seed, uint32_t rounds)
     test_figure("power failures", counted.power_failures);
     test_figure("errors of the port", counted.port_errors);
     test_figure("altered objects", counted.mismatches);
+    test_figure("of these, set back to the value before the newest change", counted.set_back);
     test_figure("damaged and restarted logs", counted.damages);
     test_figure("records written", rig.log.anchor.count);
 }

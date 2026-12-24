@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | **Document** | STL-TR-001 |
-| **Version under test** | 0.1.0 |
-| **SHA-256 over sources and tests** | `e0bc23c9432370808e55a464fbd816f3756973ddc10e49a71ed915016366b623` |
-| **Date of the runs** | 2026-12-23 18:29 UTC |
-| **Host** | Linux x86_64 |
+| **Version under test** | 0.1.1 |
+| **SHA-256 over sources and tests** | `974bd2445c6a0ba377dc8692d9744f1217eba4625c37b057af8906502b516404` |
+| **Date of the runs** | 2026-12-24 03:49 UTC |
+| **Host** | Linux aarch64 |
 
 This report is written by `tools/make_report.py` from the results of the runs. Section 11 says
 what was not tested, section 12 is for the review.
@@ -17,12 +17,12 @@ what was not tested, section 12 is for the review.
 
 | Check | Result |
 |---|---|
-| Test cases with AddressSanitizer and UndefinedBehaviorSanitizer | 114 of 114 passed, 12,460,836 single checks |
+| Test cases with AddressSanitizer and UndefinedBehaviorSanitizer | 117 of 117 passed, 12,573,394 single checks |
 | Same tests with other compilers, options and byte orders | 10 of 10 builds passed with identical output |
 | Coverage: lines, branches, MC/DC | 100.0 %, 100.0 %, 100.0 % |
-| Power failures injected | 16,998 |
-| Errors injected into the port | 4,745 |
-| Planted errors in the library | 889 of 919 found, 30 without an effect, 0 not found |
+| Power failures injected | 17,058 |
+| Errors injected into the port | 4,754 |
+| Planted errors in the library | 906 of 937 found, 31 without an effect, 0 not found |
 | MISRA C:2025, checks of [misra.md](misra.md) | 0 findings |
 | Library against the verifier in Python | 196,608 altered logs, same verdict on all |
 
@@ -35,7 +35,7 @@ what was not tested, section 12 is for the review.
 | GCC for Cortex-M7 | arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009 |
 | cppcheck | Cppcheck 2.13.0 |
 | CMake | cmake version 3.28.3 |
-| Python | Python 3.13.18 |
+| Python | Python 3.12.3 |
 | QEMU | qemu-arm version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.20) |
 
 ## 3. Requirements and test cases
@@ -139,7 +139,6 @@ A change is recorded before it is applied; afterwards the object has the old or 
 | `content` | a change that the start has finished is recorded with its person | passed |
 | `power` | power failure at each step of a change: old value or new value, never else | passed |
 | `guard` | an approved change is recorded with both values and applied | passed |
-| `guard` | a newest change that was taken back is applied again and recorded | passed |
 
 ### STL-R08
 
@@ -191,6 +190,10 @@ A machine with an object that differs from its approved value is not released.
 | `guard` | all altered objects are named, not only the first | passed |
 | `guard` | an altered object stops the machine even if the log has no room to say so | passed |
 | `guard` | a value that was approved in the past does not pass | passed |
+| `guard` | the value before the newest change does not pass either | passed |
+| `guard` | nor does it after the start has finished that change | passed |
+| `guard` | an open change ends with the start that finds another value | passed |
+| `guard` | a value of zero after commissioning is not taken for an interrupted change | passed |
 
 ### STL-R12
 
@@ -297,9 +300,9 @@ The format is documented so that a second, independent program can verify a log.
 
 | Kind | Number |
 |---|---:|
-| Power failure at every step of every operation | 1,048 |
-| Second power failure at every step of the start that follows | 15,950 |
-| Error of the port at every call | 4,745 |
+| Power failure at every step of every operation | 1,058 |
+| Second power failure at every step of the start that follows | 16,000 |
+| Error of the port at every call | 4,754 |
 | Flipped bits in records, one at a time | 17,920 |
 | Flipped bits in the anchor, one at a time | 1,088 |
 
@@ -310,19 +313,19 @@ failure an object has the old or the new value, and the log agrees with it.
 
 | Build | Cases | Checks | Result |
 |---|---:|---:|---|
-| GCC -O0 | 114 | 12,460,836 | passed |
-| GCC -O2 | 114 | 12,460,836 | passed |
-| GCC -O3 | 114 | 12,460,836 | passed |
-| GCC -Os | 114 | 12,460,836 | passed |
-| Clang -O1 | 114 | 12,460,836 | passed |
-| Clang -O2 | 114 | 12,460,836 | passed |
-| Clang -Os | 114 | 12,460,836 | passed |
-| Clang, MemorySanitizer | 114 | 12,460,836 | passed |
-| 32-bit Arm, Thumb-2, emulated | 114 | 12,460,836 | passed |
-| s390x, big-endian, emulated | 114 | 12,460,836 | passed |
+| GCC -O0 | 117 | 12,573,394 | passed |
+| GCC -O2 | 117 | 12,573,394 | passed |
+| GCC -O3 | 117 | 12,573,394 | passed |
+| GCC -Os | 117 | 12,573,394 | passed |
+| Clang -O1 | 117 | 12,573,394 | passed |
+| Clang -O2 | 117 | 12,573,394 | passed |
+| Clang -Os | 117 | 12,573,394 | passed |
+| Clang, MemorySanitizer | 117 | 12,573,394 | passed |
+| 32-bit Arm, Thumb-2, emulated | 117 | 12,573,394 | passed |
+| s390x, big-endian, emulated | 117 | 12,573,394 | passed |
 
 The output of all builds is the same, character for character. All suites were then repeated
-20 times with the build GCC -O2, 249,216,720 checks, with the same output each time.
+20 times with the build GCC -O2, 251,467,880 checks, with the same output each time.
 
 The random suite carries out changes, forged requests, releases, power failures, errors of the
 port and interventions in random order and compares the log with a model after each round. It ran
@@ -331,15 +334,15 @@ with 50 different seeds:
 | | Number |
 |---|---:|
 | Random rounds | 1,000,000 |
-| Approved changes | 264,425 |
-| Refused requests | 144,626 |
-| Released sectors | 156,525 |
-| Power failures | 249,384 |
-| Errors of the port | 100,506 |
-| Altered objects | 39,653 |
-| Damaged and restarted logs | 9,354 |
-| Records written | 871,363 |
-| Checks | 158,690,696 |
+| Approved changes | 261,395 |
+| Refused requests | 144,839 |
+| Released sectors | 156,527 |
+| Power failures | 250,089 |
+| Errors of the port | 100,307 |
+| Altered objects | 39,529 |
+| Damaged and restarted logs | 9,323 |
+| Records written | 871,005 |
+| Checks | 158,941,600 |
 
 ## 6. Coverage
 
@@ -349,11 +352,11 @@ decide its outcome alone. "n/a": the file has no decision with more than one con
 | File | Functions | Lines | Branches | MC/DC |
 |---|---|---|---|---|
 | `stl_bytes.c` | 100.0 % (11 of 11) | 100.0 % (77 of 77) | 100.0 % (12 of 12) | n/a |
-| `stl_format.c` | 100.0 % (9 of 9) | 100.0 % (106 of 106) | 100.0 % (10 of 10) | 100.0 % (5 of 5) |
-| `stl_guard.c` | 100.0 % (25 of 25) | 100.0 % (520 of 520) | 100.0 % (212 of 212) | 100.0 % (42 of 42) |
-| `stl_log.c` | 100.0 % (43 of 43) | 100.0 % (733 of 733) | 100.0 % (332 of 332) | 100.0 % (88 of 88) |
+| `stl_format.c` | 100.0 % (9 of 9) | 100.0 % (108 of 108) | 100.0 % (10 of 10) | 100.0 % (5 of 5) |
+| `stl_guard.c` | 100.0 % (25 of 25) | 100.0 % (528 of 528) | 100.0 % (214 of 214) | 100.0 % (42 of 42) |
+| `stl_log.c` | 100.0 % (44 of 44) | 100.0 % (753 of 753) | 100.0 % (338 of 338) | 100.0 % (88 of 88) |
 | `stl_sha256.c` | 100.0 % (9 of 9) | 100.0 % (167 of 167) | 100.0 % (24 of 24) | n/a |
-| Total | 100.0 % (97 of 97) | 100.0 % (1603 of 1603) | 100.0 % (590 of 590) | 100.0 % (135 of 135) |
+| Total | 100.0 % (98 of 98) | 100.0 % (1633 of 1633) | 100.0 % (598 of 598) | 100.0 % (135 of 135) |
 
 Coverage says which code was executed, not whether a test would notice an error in it. Section 8
 answers that question.
@@ -379,11 +382,11 @@ constant, or a statement that is left out. The tests have to notice each change.
 | File | Planted | Found | Without effect |
 |---|---:|---:|---:|
 | `stl_bytes.c` | 35 | 35 | 0 |
-| `stl_format.c` | 83 | 80 | 3 |
-| `stl_guard.c` | 265 | 261 | 4 |
-| `stl_log.c` | 432 | 411 | 21 |
+| `stl_format.c` | 85 | 82 | 3 |
+| `stl_guard.c` | 268 | 264 | 4 |
+| `stl_log.c` | 445 | 423 | 22 |
 | `stl_sha256.c` | 104 | 102 | 2 |
-| **Total** | 919 | 889 | 30 |
+| **Total** | 937 | 906 | 31 |
 
 [mutants.md](mutants.md) explains each change that has no effect. Section 10 of the
 [design](design.md) names the defects that the tests found before this version.
@@ -394,7 +397,7 @@ arm-none-eabi-gcc (15:13.2.rel1-2) 13.2.1 20231009, `-Os`.
 
 | | |
 |---|---:|
-| Code and constants | 6,767 bytes |
+| Code and constants | 6,875 bytes |
 | Largest stack frame, `write_slot()` | 472 bytes |
 | Deepest call chain, `stl_guard_start()`, without the port | 1,832 bytes |
 | Writable data of the library | none |

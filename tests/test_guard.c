@@ -406,6 +406,30 @@ static void test_flooding(void)
     CHECK(speed_limit() == 800);
 }
 
+/* Somebody sets the speed limit back from 800 to the value before the newest change. */
+static void check_set_back(const uint8_t old[STL_VALUE_SIZE])
+{
+    stl_record_t record;
+    uint32_t count;
+
+    memcpy(rig.sim.objects[0], old, STL_VALUE_SIZE);
+    CHECK(rig_restart(&rig) == STL_E_MISMATCH);
+    CHECK(rig.guard.state == STL_GUARD_REPAIR);
+    CHECK(speed_limit() == 1500);
+    CHECK(stl_log_read(&rig.log, 0U, &record) == STL_OK);
+    CHECK(record.entry.event == STL_EVENT_MISMATCH);
+    CHECK(record.entry.actor == 0U);
+    CHECK(stl_bytes_get_u32(record.entry.before) == 800U);
+    CHECK(stl_bytes_get_u32(record.entry.after) == 1500U);
+
+    count = rig.log.anchor.count;
+    CHECK(rig_restart(&rig) == STL_E_MISMATCH);
+    CHECK(rig.log.anchor.count == count);
+
+    CHECK(rig_change_number(&rig, SIM_SPEED_LIMIT, 800) == STL_OK);
+    CHECK(stl_guard_start(&rig.guard) == STL_OK);
+}
+
 static void test_mismatch(void)
 {
     stl_record_t record;
@@ -471,14 +495,37 @@ static void test_mismatch(void)
     memcpy(rig.sim.objects[0], old, sizeof(old));
     CHECK(rig_restart(&rig) == STL_E_MISMATCH);
 
-    CASE("STL-R07", "a newest change that was taken back is applied again and recorded");
+    CASE("STL-R11", "the value before the newest change does not pass either");
     rig_commissioned(&rig);
     CHECK(rig_change_number(&rig, SIM_SPEED_LIMIT, 800) == STL_OK);
-    memcpy(rig.sim.objects[0], old, sizeof(old));
+    CHECK(rig.log.anchor.open_change == 0U);
+    check_set_back(old);
+
+    CASE("STL-R11", "nor does it after the start has finished that change");
+    rig_commissioned(&rig);
+    rig.sim.broken = 1U << SIM_OBJECT_WRITE;
+    CHECK(rig_change_number(&rig, SIM_SPEED_LIMIT, 800) == STL_E_PORT);
+    CHECK(rig.log.anchor.open_change == 1U);
+    sim_power_on(&rig.sim);
     CHECK(rig_restart(&rig) == STL_OK);
     CHECK(speed_limit() == 800);
-    CHECK(stl_log_read(&rig.log, 0U, &record) == STL_OK);
-    CHECK(record.entry.event == STL_EVENT_CHANGE_FINISHED);
+    CHECK(rig.log.anchor.open_change == 0U);
+    check_set_back(old);
+
+    CASE("STL-R11", "an open change ends with the start that finds another value");
+    rig_commissioned(&rig);
+    rig.sim.broken = 1U << SIM_OBJECT_WRITE;
+    CHECK(rig_change_number(&rig, SIM_SPEED_LIMIT, 800) == STL_E_PORT);
+    sim_power_on(&rig.sim);
+    stl_value_from_number(3000, rig.sim.objects[0]);
+    CHECK(rig_restart(&rig) == STL_E_MISMATCH);
+    CHECK(rig.log.anchor.open_change == 0U);
+    check_set_back(old);
+
+    CASE("STL-R11", "a value of zero after commissioning is not taken for an interrupted change");
+    rig_commissioned(&rig);
+    memset(rig.sim.objects[0], 0, STL_VALUE_SIZE);
+    CHECK(rig_restart(&rig) == STL_E_MISMATCH);
 }
 
 /* Asks for the restart of the damaged log. The proof can be spoiled. */

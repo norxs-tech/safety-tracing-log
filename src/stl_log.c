@@ -191,7 +191,8 @@ static void wipe_anchor(stl_anchor_t *anchor)
  * @brief Counts the record in a slot as the newest one.
  *
  * Release and restart of the log take effect here, together with their record. There is no
- * moment at which the log contains the record but the effect is missing.
+ * moment at which the log contains the record but the effect is missing. An approved change is
+ * open from here on until stl_log_close_change() says that it has reached its object.
  *
  * @param log   Open log.
  * @param raw   Complete record with the number that the anchor expects.
@@ -221,9 +222,13 @@ static stl_status_t count_record(stl_log_t *log, const uint8_t raw[STL_RECORD_SI
         next.base_sequence = record.sequence;
         next.base_slot = slot;
     }
+    else if (record.entry.event == STL_EVENT_CHANGE)
+    {
+        next.open_change = record.change;
+    }
     else
     {
-        /* All other events leave the kept range as it is. */
+        /* All other events leave the kept range and the open change as they are. */
     }
 
     next.count = log->anchor.count + 1U;
@@ -236,6 +241,25 @@ static stl_status_t count_record(stl_log_t *log, const uint8_t raw[STL_RECORD_SI
     if (status == STL_OK)
     {
         log->anchor = next;
+    }
+    wipe_anchor(&next);
+
+    return status;
+}
+
+stl_status_t stl_log_close_change(stl_log_t *log)
+{
+    stl_anchor_t next = log->anchor;
+    stl_status_t status = STL_OK;
+
+    if (next.open_change != 0U)
+    {
+        next.open_change = 0U;
+        status = store_anchor(log->port, &next);
+        if (status == STL_OK)
+        {
+            log->anchor.open_change = 0U;
+        }
     }
     wipe_anchor(&next);
 
@@ -1013,6 +1037,7 @@ stl_status_t stl_log_create(stl_log_t *log, const stl_port_t *port, const stl_co
             log->anchor.base_sequence = 0U;
             log->anchor.base_slot = 0U;
             log->anchor.change = 0U;
+            log->anchor.open_change = 0U;
             stl_bytes_copy(log->anchor.key, key, STL_KEY_SIZE);
             stl_format_genesis(config->device_id, log->anchor.head);
             status = store_anchor(port, &log->anchor);

@@ -10,7 +10,7 @@
 cmake_minimum_required(VERSION 3.20)
 
 project(safety-tracing-log
-    VERSION 0.1.0
+    VERSION 0.1.1
     DESCRIPTION "Tracing log for safety parameters and safety software"
     LANGUAGES C)
 

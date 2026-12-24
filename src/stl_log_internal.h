@@ -33,6 +33,18 @@ stl_status_t stl_log_settle(stl_log_t *log);
 stl_status_t stl_log_write(stl_log_t *log, const stl_entry_t *entry);
 
 /**
+ * @brief Notes that the newest approved change has reached its object.
+ *
+ * From then on, the value before this change is as wrong as any other. While a change is open, the
+ * anchor holds its number, and an object with the value before it was interrupted by a power
+ * failure.
+ *
+ * @param log  Open log.
+ * @return STL_OK, also if no change is open, or STL_E_PORT.
+ */
+stl_status_t stl_log_close_change(stl_log_t *log);
+
+/**
  * @brief Finds the newest record of an object.
  * @param log       Open log.
  * @param object    Number of the object.

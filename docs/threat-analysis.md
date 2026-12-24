@@ -42,7 +42,7 @@ belong to the device.
 | T07 | A parameter is changed without an approval | Proof over device, number, person, object, old and new value | R08 |
 | T08 | An approval is used twice or on another machine | The number of the change and the identity of the device are part of the message | R08 |
 | T09 | An approved value is dangerous by mistake | Limits per object, change only in a safe state | R09 |
-| T10 | A parameter or image is changed around the library | Comparison with the last approved value at each start | R11 |
+| T10 | A parameter or image is changed around the library, also back to a value that was approved before | Comparison with the last approved value at each start; the anchor says whether a change was interrupted | R11 |
 | T11 | Requests without approval fill the log until nothing can be recorded | Only the first, second, fourth, eighth … refusal is written; three quarters of the log are the limit for everything that needs no approval | R10 |
 | T12 | The log is damaged on purpose to get rid of it | The machine stops; a restart needs an approval, and the damaged part is kept | R12 |
 | T13 | The clock is set forward to release records early | Only a trusted time counts; see section 4 | R06 |

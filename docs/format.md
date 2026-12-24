@@ -142,7 +142,8 @@ The anchor never leaves the device. Its layout is documented for production and 
 | 20 | 4 | first slot | Start of the oldest kept sector |
 | 24 | 4 | base sequence | First record that counts |
 | 28 | 4 | base slot | |
-| 32 | 4 | change | Number of approved changes, then four zero bytes |
+| 32 | 4 | change | Number of approved changes |
+| 36 | 4 | open change | Number of the approved change that has not reached its object yet, or zero |
 | 40 | 32 | key | `key[count]` |
 | 72 | 32 | head | Digest of the newest record |
 | 104 | 32 | checksum | `SHA` over the bytes 0 to 103 |

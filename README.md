@@ -9,13 +9,13 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 
 | | |
 |---|---|
-| **Version** | 0.1.0 · [Releases](https://github.com/norxs-tech/safety-tracing-log/releases) · [Changes](CHANGELOG.md) |
+| **Version** | 0.1.1 · [Releases](https://github.com/norxs-tech/safety-tracing-log/releases) · [Changes](CHANGELOG.md) |
 | **Language** | C11, MISRA C:2025 as coding guideline |
 | **Target** | Any 32-bit controller; built and checked for the Cortex-M7 |
 | **Designed for** | Regulation (EU) 2023/1230, Annex III, 1.1.9 and 1.2.1 |
 | **Evidence** | [Test report](docs/test-report.md) · [Traceability](docs/traceability.md) · [MISRA](docs/misra.md) |
 | **Compliance** | [ISO/IEC 5230 and ISO/IEC 18974](docs/openchain.md) |
-| **Bill of materials** | [SPDX 2.3](sbom/safety-tracing-log-0.1.0.spdx.json) |
+| **Bill of materials** | [SPDX 2.3](sbom/safety-tracing-log-0.1.1.spdx.json) |
 | **License** | [Apache-2.0](LICENSE) |
 
 ## Overview
@@ -58,12 +58,12 @@ signature, so the method is free: Ed25519, ECDSA, ML-DSA or a token.
 
 | Check | Result |
 |---|---|
-| Test cases with AddressSanitizer and UndefinedBehaviorSanitizer | 114 of 114 passed, 12,460,836 single checks |
+| Test cases with AddressSanitizer and UndefinedBehaviorSanitizer | 117 of 117 passed, 12,573,394 single checks |
 | Same tests with other compilers, options and byte orders | 10 of 10 builds passed with identical output |
 | Coverage: lines, branches, MC/DC | 100.0 %, 100.0 %, 100.0 % |
-| Power failures injected | 16,998 |
-| Errors injected into the port | 4,745 |
-| Planted errors in the library | 889 of 919 found, 30 without an effect, 0 not found |
+| Power failures injected | 17,058 |
+| Errors injected into the port | 4,754 |
+| Planted errors in the library | 906 of 937 found, 31 without an effect, 0 not found |
 | MISRA C:2025, checks of [misra.md](docs/misra.md) | 0 findings |
 | Library against the verifier in Python | 196,608 altered logs, same verdict on all |
 
@@ -117,7 +117,7 @@ device has to supply, and the size that a log needs.
 
 ## Status and limitations
 
-- Version 0.1.0 has not run on a real controller. Flash and secure storage are simulated in the
+- Version 0.1.1 has not run on a real controller. Flash and secure storage are simulated in the
   tests; Arm and a big-endian processor are emulated.
 - There is no safety case and no certification. The checks described in [misra.md](docs/misra.md)
   are not a statement of MISRA compliance.

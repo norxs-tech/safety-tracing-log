@@ -58,6 +58,7 @@ static void example_anchor(stl_anchor_t *anchor)
     anchor->base_sequence = 0x11121314U;
     anchor->base_slot = 0x15161718U;
     anchor->change = 0x191A1B1CU;
+    anchor->open_change = 0x1D1E1F20U;
     pattern(anchor->key, STL_KEY_SIZE, 0x40U);
     pattern(anchor->head, STL_DIGEST_SIZE, 0x80U);
 }
@@ -119,6 +120,7 @@ static void test_bytes_of_the_format(void)
     CHECK(loaded.base_sequence == anchor.base_sequence);
     CHECK(loaded.base_slot == anchor.base_slot);
     CHECK(loaded.change == anchor.change);
+    CHECK(loaded.open_change == anchor.open_change);
     CHECK(memcmp(loaded.key, anchor.key, STL_KEY_SIZE) == 0);
     CHECK(memcmp(loaded.head, anchor.head, STL_DIGEST_SIZE) == 0);
 

@@ -64,9 +64,9 @@ def format_vectors() -> dict[str, bytes]:
     )
     record += hmac.new(derive(key, 1), record, "sha256").digest()
     anchor = struct.pack(
-        "<4sB3xIIIIIII4x32s32s",
+        "<4sB3xIIIIIIII32s32s",
         *(b"TLAN", FORMAT_VERSION, 0x01020304, 0x05060708, 0x090A0B0C, 0x0D0E0F10, 0x11121314),
-        *(0x15161718, 0x191A1B1C, key, head),
+        *(0x15161718, 0x191A1B1C, 0x1D1E1F20, key, head),
     )
     anchor += hashlib.sha256(anchor).digest()
     statement = struct.pack(

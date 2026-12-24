@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="976" height="328" viewBox="0 0 976 328" role="img" aria-labelledby="t d">
 <title id="t">Order of a change and what the next start does after a power failure</title>
-<desc id="d">A change is checked, its record is programmed, the anchor is stored, and the object is written last. After a power failure at any step, the next start leaves the old value or applies the approved one, and the log agrees with it.</desc>
+<desc id="d">A change is checked, its record is programmed, the anchor is stored, and the object is written. The change is closed last. After a power failure at any step, the next start leaves the old value or applies the approved one, and the log agrees with it.</desc>
 <style>
 .bg{fill:#fff;stroke:#dde2e9}
 .m-t{font:500 14.5px 'IBM Plex Sans','Segoe UI',Roboto,Helvetica,Arial,sans-serif;fill:#10151f}.m-s{font:500 11px 'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;letter-spacing:.02em;fill:#4a5568}
@@ -33,8 +33,9 @@
 <text class="m-s" x="492" y="70">the record counts</text>
 <text class="m-s" x="492" y="87">from here on</text>
 <rect class="m-b m-ours" x="714" y="24" width="206" height="80" rx="4"/>
-<text class="m-t" x="730" y="60.5">Write object</text>
-<text class="m-s" x="730" y="78.5">and read back</text>
+<text class="m-t" x="730" y="52">Write object</text>
+<text class="m-s" x="730" y="70">read back, then</text>
+<text class="m-s" x="730" y="87">close the change</text>
 <path class="m-k m-k--signal" d="M206 64 H238" marker-end="url(#s)"/>
 <path class="m-k m-k--signal" d="M444 64 H476" marker-end="url(#s)"/>
 <path class="m-k m-k--signal" d="M682 64 H714" marker-end="url(#s)"/>

@@ -40,6 +40,7 @@
 #define ANC_BASE_SEQUENCE  (24U)
 #define ANC_BASE_SLOT      (28U)
 #define ANC_CHANGE         (32U)
+#define ANC_OPEN_CHANGE    (36U)
 #define ANC_KEY            (40U)
 #define ANC_HEAD           (72U)
 #define ANC_CHECKSUM       (104U)
@@ -129,6 +130,7 @@ void stl_format_put_anchor(const stl_anchor_t *anchor, uint8_t raw[STL_ANCHOR_SI
     stl_bytes_put_u32(&raw[ANC_BASE_SEQUENCE], anchor->base_sequence);
     stl_bytes_put_u32(&raw[ANC_BASE_SLOT], anchor->base_slot);
     stl_bytes_put_u32(&raw[ANC_CHANGE], anchor->change);
+    stl_bytes_put_u32(&raw[ANC_OPEN_CHANGE], anchor->open_change);
     stl_bytes_copy(&raw[ANC_KEY], anchor->key, STL_KEY_SIZE);
     stl_bytes_copy(&raw[ANC_HEAD], anchor->head, STL_DIGEST_SIZE);
     stl_sha256(raw, ANC_CHECKSUM, &raw[ANC_CHECKSUM]);
@@ -149,6 +151,7 @@ bool stl_format_get_anchor(const uint8_t raw[STL_ANCHOR_SIZE], stl_anchor_t *anc
     anchor->base_sequence = stl_bytes_get_u32(&raw[ANC_BASE_SEQUENCE]);
     anchor->base_slot = stl_bytes_get_u32(&raw[ANC_BASE_SLOT]);
     anchor->change = stl_bytes_get_u32(&raw[ANC_CHANGE]);
+    anchor->open_change = stl_bytes_get_u32(&raw[ANC_OPEN_CHANGE]);
     stl_bytes_copy(anchor->key, &raw[ANC_KEY], STL_KEY_SIZE);
     stl_bytes_copy(anchor->head, &raw[ANC_HEAD], STL_DIGEST_SIZE);
 

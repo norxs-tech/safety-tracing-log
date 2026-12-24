@@ -261,6 +261,16 @@ static void check_change(void)
     CHECK(rig_restart(&rig) == STL_OK);
     CHECK(stl_value_to_number(rig.sim.objects[0], &number));
     CHECK((number == 1500) || (number == 800));
+    CHECK(rig.log.anchor.open_change == 0U);
+    if (number == 800)
+    {
+        /* The change is done, however often the power has failed. Its old value is a deviation. */
+        const sim_t running = rig.sim;
+
+        stl_value_from_number(1500, rig.sim.objects[0]);
+        CHECK(rig_restart(&rig) == STL_E_MISMATCH);
+        rig.sim = running;
+    }
     check_running_device();
 }
 

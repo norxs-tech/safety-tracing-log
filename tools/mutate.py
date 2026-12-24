@@ -134,6 +134,18 @@ def measure(objects: pathlib.Path) -> dict[str, int]:
     return limits
 
 
+def run_sanitizers(sources: list[str], program: pathlib.Path) -> str | None:
+    """Tests a library with the sanitizers. Returns the suite and the sanitizer that object to it."""
+    tests = [str(ROOT / "tests" / test) for test in TESTS]
+    for name, compiler in SANITIZERS.items():
+        subprocess.run([*compiler, *FLAGS, *sources, *tests, "-o", str(program)], check=True)
+        for suite in SUITES[:-2]:
+            result = subprocess.run([str(program), suite], capture_output=True, check=False)
+            if result.returncode != 0:
+                return f"{suite}, {name} sanitizer"
+    return None
+
+
 def run_mutant(mutant: Mutant, objects: pathlib.Path, limits: dict[str, int]) -> str:
     """Compiles and tests one mutant. Returns how it was found, or "survived"."""
     with tempfile.TemporaryDirectory() as name:
@@ -157,14 +169,7 @@ def run_mutant(mutant: Mutant, objects: pathlib.Path, limits: dict[str, int]) ->
             if result.returncode != 0:
                 return suite
         sources = [str(source), *(str(ROOT / "src" / file) for file in FILES if file != mutant.file)]
-        for name, compiler in SANITIZERS.items():
-            tests = [str(ROOT / "tests" / test) for test in TESTS]
-            subprocess.run([*compiler, *FLAGS, *sources, *tests, "-o", str(program)], check=True)
-            for suite in SUITES[:-2]:
-                result = subprocess.run([str(program), suite], capture_output=True, check=False)
-                if result.returncode != 0:
-                    return f"{suite}, {name} sanitizer"
-    return "survived"
+        return run_sanitizers(sources, program) or "survived"
 
 
 def explanations() -> set[str]:
@@ -189,6 +194,10 @@ def main() -> int:
         for source in [*(ROOT / "src" / file for file in FILES), *(ROOT / "tests" / test for test in TESTS)]:
             subprocess.run(["gcc", "-O2", *FLAGS, "-c", str(source), "-o", str(objects / f"{source.stem}.o")], check=True)
         limits = measure(objects)
+        # A sanitizer that cannot run on this machine would count every survivor as found.
+        failure = run_sanitizers([str(ROOT / "src" / file) for file in FILES], objects / "sanitized")
+        if failure is not None:
+            sys.exit(f"the unchanged library fails: {failure}")
         with concurrent.futures.ThreadPoolExecutor(options.jobs) as pool:
             futures = {pool.submit(run_mutant, mutant, objects, limits): i for i, mutant in enumerate(mutants)}
             for done, future in enumerate(concurrent.futures.as_completed(futures), 1):

@@ -67,7 +67,7 @@ if (status == STL_OK)
 | Result of `stl_guard_start()` | Meaning | What to do |
 |---|---|---|
 | `STL_OK` | All objects have their approved values | Run |
-| `STL_E_MISMATCH` | An object was changed around the library. It is recorded | Approved change of this object, then start again |
+| `STL_E_MISMATCH` | An object was changed around the library, possibly back to an earlier value. It is recorded | Approved change of this object, then start again |
 | `STL_E_NOT_COMMISSIONED` | An object has no approved value | Approved change, or commissioning in production |
 | `STL_E_TAMPERED` | The log is damaged | Export the flash first. Then `stl_guard_accept_damage()` with an approval, and an approved change of each object |
 | `STL_E_PORT` | Storage or flash reports an error | Service |
@@ -85,6 +85,9 @@ manufacturer.
 
 If anything changes in between, for example the present value, the proof does not fit any more
 and has to be made again.
+
+An approved change stores the anchor twice: when its record counts, and when the object has the new
+value. Include both in the calculation of the endurance of the secure storage.
 
 ## 6. While the machine runs
 

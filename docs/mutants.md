@@ -21,6 +21,7 @@ through a volatile pointer. That each function calls it was checked by reading.
 - stl_format.c, stl_format_next_key(): `stl_bytes_wipe(next, STL_KEY_SIZE);` -> `;`
 - stl_log.c, store_anchor(): `stl_bytes_wipe(raw, STL_ANCHOR_SIZE);` -> `;`
 - stl_log.c, count_record(): `wipe_anchor(&next);` -> `;`
+- stl_log.c, stl_log_close_change(): `wipe_anchor(&next);` -> `;`
 - stl_log.c, stl_log_create(): `stl_bytes_wipe(raw, STL_ANCHOR_SIZE);` -> `;`
 - stl_log.c, stl_log_open(): `stl_bytes_wipe(raw, STL_ANCHOR_SIZE);` -> `;`
 - stl_sha256.c, stl_hmac_sha256(): `stl_bytes_wipe(pad, STL_SHA256_BLOCK_SIZE);` -> `;`

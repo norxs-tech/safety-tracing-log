@@ -74,7 +74,7 @@ parents = ["STL-G01", "STL-G03"]
 [[requirement]]
 id = "STL-R11"
 title = "A machine with an object that differs from its approved value is not released"
-text = "The comparison runs at every start. Each object that differs is named in the log."
+text = "The comparison runs at every start. Each object that differs is named in the log. A value that was approved earlier counts as a difference, also the one before the newest change."
 parents = ["STL-G02"]
 
 [[requirement]]

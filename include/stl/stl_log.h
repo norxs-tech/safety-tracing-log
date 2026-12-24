@@ -37,6 +37,7 @@ typedef struct
     uint32_t base_sequence;        /**< First record that counts, see stl_guard_accept_damage(). */
     uint32_t base_slot;            /**< Slot of that record. */
     uint32_t change;               /**< Number of approved changes. */
+    uint32_t open_change;          /**< Change that has not reached its object yet, or zero. */
     uint8_t key[STL_KEY_SIZE];     /**< Key of the next record. */
     uint8_t head[STL_DIGEST_SIZE]; /**< Digest of the newest record. */
 } stl_anchor_t;

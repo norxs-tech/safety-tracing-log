@@ -127,7 +127,8 @@ stl_status_t stl_guard_commission(stl_guard_t *guard, uint32_t actor);
  * @brief Checks the log and compares every object with its last approved value.
  *
  * Call this function at every start. The machine may run only if the result is STL_OK.
- * If a power failure has interrupted the newest change, the function finishes it.
+ * If a power failure has interrupted the newest change, the function finishes it. Any other
+ * deviation is recorded, also if the object holds a value that was approved before.
  *
  * @param guard  Initialised guard.
  * @return STL_OK, STL_E_TAMPERED, STL_E_MISMATCH, STL_E_NOT_COMMISSIONED, STL_E_PORT or

@@ -186,6 +186,7 @@ static void test_layout_without_rest(void)
 static void test_create(void)
 {
     sim_t before;
+    stl_anchor_t anchor;
     uint32_t i;
 
     CASE("STL-R05", "an existing log cannot be replaced by an empty one");
@@ -210,7 +211,12 @@ static void test_create(void)
     CASE("STL-R05", "creation erases all sectors, and its key does not stay in memory");
     sim_reset(&rig.sim);
     memset(rig.sim.flash, 0x5A, sizeof(rig.sim.flash));
+    memset(&rig.log.anchor, 0xA5, sizeof(rig.log.anchor));
     CHECK(stl_log_create(&rig.log, &rig.port, &sim_config, sim_key) == STL_OK);
+    CHECK(stl_format_get_anchor(rig.sim.anchor, &anchor));
+    CHECK(anchor.count == 0U);
+    CHECK(anchor.change == 0U);
+    CHECK(anchor.open_change == 0U);
     CHECK(stl_bytes_are(rig.sim.flash, 0xFFU, sizeof(rig.sim.flash)));
     CHECK(stl_bytes_are(rig.log.anchor.key, 0U, STL_KEY_SIZE));
     for (i = 0U; i < SIM_SECTORS; i++)

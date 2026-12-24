@@ -312,7 +312,9 @@ static stl_status_t judge_request(const stl_guard_t *guard, const stl_object_t *
 /**
  * @brief Records an approved change and applies it.
  *
- * If the device loses power in between, stl_guard_start() finds the record and finishes.
+ * If the device loses power in between, stl_guard_start() finds the record and finishes. The
+ * change is closed last. Without that, the start could not tell an interrupted change from an
+ * object that somebody has set back to the value before it.
  */
 static stl_status_t apply_change(stl_guard_t *guard, const stl_request_t *request,
                                  const uint8_t before[STL_VALUE_SIZE])
@@ -328,6 +330,10 @@ static stl_status_t apply_change(stl_guard_t *guard, const stl_request_t *reques
             /* The status of the change is what the caller needs, not that of this record. */
             (void)record_event(guard, STL_EVENT_CHANGE_FAILED, 0U, request->object, before,
                                request->value);
+        }
+        else
+        {
+            status = stl_log_close_change(guard->log);
         }
     }
 
@@ -389,11 +395,11 @@ static stl_status_t check_object(const stl_guard_t *guard, uint32_t object)
     {
         if (!stl_bytes_equal(actual, approved.entry.after, STL_VALUE_SIZE))
         {
-            /* Only the newest change can have been interrupted. An older one was applied before
-             * the next one was accepted. */
+            /* Only a change that is still open can have been interrupted. The value before a
+             * change that was applied is a deviation like any other. */
             const bool is_interrupted =
                 (approved.entry.event == STL_EVENT_CHANGE) &&
-                (approved.change == guard->log->anchor.change) &&
+                (approved.change == guard->log->anchor.open_change) &&
                 stl_bytes_equal(actual, approved.entry.before, STL_VALUE_SIZE);
 
             if (is_interrupted)
@@ -539,6 +545,12 @@ stl_status_t stl_guard_start(stl_guard_t *guard)
                 /* The object is as approved, or an error ends the loop. */
             }
             i++;
+        }
+
+        if (status == STL_OK)
+        {
+            /* The open change, if there was one, has reached its object or was found to deviate. */
+            status = stl_log_close_change(guard->log);
         }
 
         if (status == STL_OK)

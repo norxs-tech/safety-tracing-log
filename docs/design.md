@@ -51,8 +51,13 @@ the device.
 | Step | Power fails after it | Next start |
 |---|---|---|
 | Record programmed | The slot holds a complete record, or a part of it | A complete record is counted, a part is skipped and noted |
-| Anchor stored | The change is recorded, the object has the old value | The approved value is applied and `CHANGE_FINISHED` recorded |
-| Object written | Everything is done | Nothing |
+| Anchor stored | The change is recorded and open, the object has the old value | The approved value is applied and `CHANGE_FINISHED` recorded |
+| Object written | The object has the approved value, the change is still open | The change is closed |
+| Anchor stored again | Everything is done | Nothing |
+
+While a change is open, the anchor holds its number. Only then does the start take the old value
+for an interrupted change. Once the change is closed, an object with the old value was set back by
+somebody. The start records that as a deviation, and the machine stays stopped.
 
 A record is complete if its tag was made with the key in the anchor. The tag covers all other
 bytes, the number and the link included, and the key exists for this one record. Nobody can
@@ -109,7 +114,7 @@ runs again, because its value cannot be derived from damaged records.
 | Approval verified by the integrator | Products differ: Ed25519, ECDSA, ML-DSA, a token, a service tool | A fixed method in the library |
 | Portable SHA-256 included | The library builds without anything else, and tests run everywhere | Hardware accelerator: replace `src/stl_sha256.c`, same interface |
 
-## 10. Defects that the tests found
+## 10. Defects found and corrected
 
 | Defect | Found by | Correction |
 |---|---|---|
@@ -117,3 +122,4 @@ runs again, because its value cannot be derived from damaged records.
 | Storing the anchor failed after the record was written. The next start compared the objects without this record | Error at every call of the port | `stl_guard_start()` counts such a record first |
 | Data in the blank part of the flash needed more than one note, but only one was written | Test with foreign data in blank slots | The library repeats the search until a blank slot follows |
 | The first check for rule 11.11 of MISRA C:2025 found nothing, not even in code that violates it | Planted violations | Replaced by queries on the syntax tree, proven with planted violations |
+| An object that was set back to the value before the newest change was taken for an interrupted change. The start wrote the approved value again and released the machine, and the log did not show the intervention | Review of version 0.1.0 | The anchor holds the number of the open change, section 4. The suites `content`, `guard`, `power` and `random` cover the case |
