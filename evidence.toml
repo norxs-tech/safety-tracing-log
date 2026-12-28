@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0
+# (c) 2026 norxs Technology LLC
+#
+# Structure of the evidence for evidence-graph, https://github.com/norxs-tech/evidence-graph
+
+[project]
+name = "safety-tracing-log"
+items = ["evidence/*.toml"]
+lock = "evidence/evidence.lock"
+
+[kinds.goal]
+children = ["requirement"]
+
+[kinds.requirement]
+parents = ["goal"]
+children = ["design", "test"]
+
+[kinds.design]
+parents = ["requirement"]
+
+[kinds.test]
+parents = ["requirement"]
+result = true
