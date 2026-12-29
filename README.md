@@ -6,6 +6,7 @@ A reference implementation by [norxs Technology LLC](https://www.norxs.com/).
 
 [![CI](https://github.com/norxs-tech/safety-tracing-log/actions/workflows/ci.yml/badge.svg)](https://github.com/norxs-tech/safety-tracing-log/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/norxs-tech/safety-tracing-log/actions/workflows/codeql.yml/badge.svg)](https://github.com/norxs-tech/safety-tracing-log/actions/workflows/codeql.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18971/badge)](https://www.bestpractices.dev/projects/18971)
 
 | | |
 |---|---|

@@ -2,6 +2,10 @@
 
 The versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Badge of the OpenSSF Best Practices program in the README.
+
 ## [0.1.4] - 2026-12-28
 
 This release replaces all earlier ones.

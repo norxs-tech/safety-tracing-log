@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "safety-tracing-log-0.1.4",
-  "documentNamespace": "https://www.norxs.com/spdx/safety-tracing-log-0.1.4-bf9fb561-a8fe-5a2c-9c8a-0bfeb2a92f46",
+  "documentNamespace": "https://www.norxs.com/spdx/safety-tracing-log-0.1.4-83d3eb90-9116-56b7-8350-53e3e7de8802",
   "creationInfo": {
-    "created": "2026-12-28T15:24:29Z",
+    "created": "2026-12-29T01:26:55Z",
     "creators": [
       "Organization: norxs Technology LLC",
       "Tool: norxs-sbom-generator-2.0"
@@ -22,7 +22,7 @@
       "homepage": "https://www.norxs.com/",
       "filesAnalyzed": true,
       "packageVerificationCode": {
-        "packageVerificationCodeValue": "f5309d9c2ec17306c1520b9f5dbe2862bbbf562d"
+        "packageVerificationCodeValue": "916e76a2b3621f3a30a26205c91bb294a9c0b327"
       },
       "licenseConcluded": "Apache-2.0",
       "licenseDeclared": "Apache-2.0",
@@ -257,11 +257,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "7c1087fe2e8806d073e8e9d179b14c7fc7423ab4"
+          "checksumValue": "a787368e1003280c83ad2dee6bbfeed5b71a2f11"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "2b9a5dfd4e701debe3a3d88aa3fb60abb39512ba6d216b34db77a88c01298ea5"
+          "checksumValue": "3efcf39668fde623a55178953727a19fe26c140371120a1b5f99820162719659"
         }
       ],
       "licenseConcluded": "Apache-2.0",
@@ -352,11 +352,11 @@
       "checksums": [
         {
           "algorithm": "SHA1",
-          "checksumValue": "f3b132f507d04106f86029c19da19357d328e7ae"
+          "checksumValue": "48e7e9ed43bb14fe1cc5ff9560f7843a5d72c4dd"
         },
         {
           "algorithm": "SHA256",
-          "checksumValue": "593c55436bcea496a16fe0dd8e017b5b4d5f7e19444406d73646654a58fdafdf"
+          "checksumValue": "b8eac49c1039766c442032781edf7bdb1e2452537cc7d1452b48932ad9a9f906"
         }
       ],
       "licenseConcluded": "Apache-2.0",
